@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Paleta de Colores - Casa Guerreros de Cristo */
+    --amarillo-mostaza: 47 87% 60%;
+    --marron-terracota: 25 76% 31%;
+    --azul-cielo: 197 71% 62%;
+    --blanco-puro: 0 0% 100%;
+    --rojo-oscuro: 5 62% 35%;
+    
+    /* Variables del tema */
+    --background: 47 60% 95%;
+    --foreground: 25 50% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 25 50% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 50% 15%;
+    --primary: 25 76% 31%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 47 87% 60%;
+    --secondary-foreground: 25 50% 15%;
+    --muted: 47 30% 90%;
+    --muted-foreground: 25 30% 40%;
+    --accent: 197 71% 62%;
+    --accent-foreground: 25 50% 15%;
+    --destructive: 5 62% 35%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 25 30% 80%;
+    --input: 25 30% 85%;
+    --ring: 25 76% 31%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Open Sans', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+@layer components {
+  /* Patrón de puntos decorativo */
+  .pattern-dots {
+    background-image: radial-gradient(circle, currentColor 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+  }
+  
+  /* Botón CTA principal */
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-white rounded-lg transition-all duration-300;
+    background: linear-gradient(135deg, #922B21 0%, #B03A2E 100%);
+    box-shadow: 0 4px 14px rgba(146, 43, 33, 0.4);
+  }
+  
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(146, 43, 33, 0.5);
+  }
+  
+  /* Botón secundario */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-lg transition-all duration-300;
+    background: linear-gradient(135deg, #F4D03F 0%, #F7DC6F 100%);
+    color: #5D4037;
+    box-shadow: 0 4px 14px rgba(244, 208, 63, 0.4);
+  }
+  
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 208, 63, 0.5);
+  }
+  
+  /* Tarjeta de servicio */
+  .service-card {
+    @apply relative p-8 rounded-xl transition-all duration-500;
+    background: linear-gradient(145deg, #FFFFFF 0%, #FFFEF7 100%);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #F4D03F 0%, #8B4513 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  
+  .service-card:hover::before {
+    opacity: 1;
+  }
+  
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(139, 69, 19, 0.15);
+  }
+  
+  /* Sección con gradiente */
+  .section-gradient {
+    background: linear-gradient(180deg, #FFFEF5 0%, #FFF8E1 50%, #FFFEF5 100%);
+  }
+  
+  /* Textura de muro/piedra */
+  .texture-stone {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B4513' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  /* Badge 24 horas */
+  .badge-24h {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold;
+    background: linear-gradient(135deg, #5DADE2 0%, #85C1E9 100%);
+    color: white;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(93, 173, 226, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(93, 173, 226, 0);
+    }
+  }
+  
+  /* Separador decorativo */
+  .divider-dots {
+    @apply w-full h-16 relative overflow-hidden;
+  }
+  
+  .divider-dots::after {
+    content: '';
+    @apply absolute inset-0 pattern-dots;
+    color: #8B4513;
+    opacity: 0.15;
+  }
+  
+  /* Tipografía Western/Mission para títulos */
+  .font-mission {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.02em;
+  }
+  
+  /* Efecto de brillo divino */
+  .divine-glow {
+    position: relative;
+  }
+  
+  .divine-glow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(ellipse, rgba(244, 208, 63, 0.3) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  
+  /* Scrollbar personalizada */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #FFF8E1;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8B4513 0%, #A0522D 100%);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #A0522D 0%, #CD853F 100%);
+  }
+}
+
+@layer utilities {
+  .text-shadow-hero {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .bg-amarillo-mostaza {
+    background-color: #F4D03F;
+  }
+  
+  .bg-marron-terracota {
+    background-color: #8B4513;
+  }
+  
+  .bg-azul-cielo {
+    background-color: #5DADE2;
+  }
+  
+  .bg-rojo-oscuro {
+    background-color: #922B21;
+  }
+  
+  .text-amarillo-mostaza {
+    color: #F4D03F;
+  }
+  
+  .text-marron-terracota {
+    color: #8B4513;
+  }
+  
+  .text-azul-cielo {
+    color: #5DADE2;
+  }
+  
+  .text-rojo-oscuro {
+    color: #922B21;
+  }
+  
+  .border-amarillo-mostaza {
+    border-color: #F4D03F;
+  }
+  
+  .border-marron-terracota {
+    border-color: #8B4513;
+  }
+}
